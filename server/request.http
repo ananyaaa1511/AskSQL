@@ -1,0 +1,80 @@
+### Health check
+GET http://localhost:5000/api/health
+### Signup - valid user
+POST http://localhost:5000/api/auth/signup
+Content-Type: application/json
+
+{
+  "name": "Ananya",
+  "email": "ananya@example.com",
+  "password": "mypassword123"
+}
+### Signup - password too short (should fail with 400)
+POST http://localhost:5000/api/auth/signup
+Content-Type: application/json
+
+{
+  "name": "Short Pass",
+  "email": "short@example.com",
+  "password": "123"
+}
+### Login - correct password
+POST http://localhost:5000/api/auth/login
+Content-Type: application/json
+
+{
+  "email": "ananya@example.com",
+  "password": "mypassword123"
+}
+### Login - wrong password (should be 401)
+POST http://localhost:5000/api/auth/login
+Content-Type: application/json
+
+{
+  "email": "ananya@example.com",
+  "password": "wrongpassword"
+}
+
+### Login - unknown email (should be 401)
+POST http://localhost:5000/api/auth/login
+Content-Type: application/json
+
+{
+  "email": "nobody@example.com",
+  "password": "mypassword123"
+}
+### Me - no token (should be 401)
+GET http://localhost:5000/api/auth/me
+
+### Me - fake token (should be 401)
+GET http://localhost:5000/api/auth/me
+Authorization: Bearer thisisnotarealtoken
+
+### Me - real token (should be 200)
+GET http://localhost:5000/api/auth/me
+Authorization:Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjZhZmFhYjlhMmI4ZTEwY2MyYTg1MWU5MyIsImlhdCI6MTc5NDg5NzcwMywiZXhwIjoxNzk0OTg0MTAzfQ.AFaPvP6isnN-IRAvqsDIRRFCj-28Mi91JTniKf4NUlo
+### Run - valid SELECT (should be 200)
+POST http://localhost:5000/api/query/run
+Content-Type: application/json
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjZhZmFhYjlhMmI4ZTEwY2MyYTg1MWU5MyIsImlhdCI6MTc5NDg5NzcwMywiZXhwIjoxNzk0OTg0MTAzfQ.AFaPvP6isnN-IRAvqsDIRRFCj-28Mi91JTniKf4NUlo
+
+{
+  "sql": "SELECT name, price FROM products WHERE price > 1000"
+}
+
+### Run - DROP (should be 400)
+POST http://localhost:5000/api/query/run
+Content-Type: application/json
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjZhZmFhYjlhMmI4ZTEwY2MyYTg1MWU5MyIsImlhdCI6MTc5NDg5NzcwMywiZXhwIjoxNzk0OTg0MTAzfQ.AFaPvP6isnN-IRAvqsDIRRFCj-28Mi91JTniKf4NUlo
+
+{
+  "sql": "DROP TABLE products"
+}
+
+### Run - no token (should be 401)
+POST http://localhost:5000/api/query/run
+Content-Type: application/json
+
+{
+  "sql": "SELECT * FROM products"
+}

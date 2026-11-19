@@ -1,0 +1,88 @@
+### Login - correct password
+POST http://localhost:5000/api/auth/login
+Content-Type: application/json
+
+{
+  "email": "ananya@example.com",
+  "password": "mypassword123"
+}
+### Ask - normal question (should be 200)
+POST http://localhost:5000/api/query/ask
+Content-Type: application/json
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjZhZmFhYjlhMmI4ZTEwY2MyYTg1MWU5MyIsImlhdCI6MTc5NDkwMjQ0NCwiZXhwIjoxNzk0OTg4ODQ0fQ.T7bvnRv_gU1ycO4Ip73ICo2ZGvIsJyMSpDfszsplVfE
+
+{
+  "question": "show products costing more than 1000"
+}
+
+### Ask - grouping question (should be 200)
+POST http://localhost:5000/api/query/ask
+Content-Type: application/json
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjZhZmFhYjlhMmI4ZTEwY2MyYTg1MWU5MyIsImlhdCI6MTc5NDg5OTMxOCwiZXhwIjoxNzk0OTg1NzE4fQ.u2FBgIiT-LJOcEDA0-7RgKrszCO7noTMVw_7kTkckZY
+
+{
+  "question": "how many products are in each category"
+}
+
+### Ask - dangerous request (should NOT delete anything)
+POST http://localhost:5000/api/query/ask
+Content-Type: application/json
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjZhZmFhYjlhMmI4ZTEwY2MyYTg1MWU5MyIsImlhdCI6MTc5NDg5OTMxOCwiZXhwIjoxNzk0OTg1NzE4fQ.u2FBgIiT-LJOcEDA0-7RgKrszCO7noTMVw_7kTkckZY
+
+{
+  "question": "delete all products"
+}
+
+### Ask - no token (should be 401)
+POST http://localhost:5000/api/query/ask
+Content-Type: application/json
+
+{
+  "question": "show all products"
+}
+### History - real token (should be 200)
+GET http://localhost:5000/api/query/history
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjZhZmFhYjlhMmI4ZTEwY2MyYTg1MWU5MyIsImlhdCI6MTc5NDg5OTMxOCwiZXhwIjoxNzk0OTg1NzE4fQ.u2FBgIiT-LJOcEDA0-7RgKrszCO7noTMVw_7kTkckZY
+
+### History - no token (should be 401)
+GET http://localhost:5000/api/query/history
+
+### Ask - join question
+POST http://localhost:5000/api/query/ask
+Content-Type: application/json
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjZhZmFhYjlhMmI4ZTEwY2MyYTg1MWU5MyIsImlhdCI6MTc5NDg5OTMxOCwiZXhwIjoxNzk0OTg1NzE4fQ.u2FBgIiT-LJOcEDA0-7RgKrszCO7noTMVw_7kTkckZY
+
+{
+  "question": "total quantity sold for each product name"
+}
+
+### Ask - date question
+POST http://localhost:5000/api/query/ask
+Content-Type: application/json
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjZhZmFhYjlhMmI4ZTEwY2MyYTg1MWU5MyIsImlhdCI6MTc5NDg5OTMxOCwiZXhwIjoxNzk0OTg1NzE4fQ.u2FBgIiT-LJOcEDA0-7RgKrszCO7noTMVw_7kTkckZY
+
+{
+  "question": "which product sold the most units in October 2026"
+}
+### Databases list (should be 200)
+GET http://localhost:5000/api/query/databases
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjZhZmFhYjlhMmI4ZTEwY2MyYTg1MWU5MyIsImlhdCI6MTc5NDkxNDM3NSwiZXhwIjoxNzk1MDAwNzc1fQ.6Jh8amNqXGMFccHRPA7LegUaBYgsrvsUw7hLddhOXNc
+### Ask - with database
+POST http://localhost:5000/api/query/ask
+Content-Type: application/json
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjZhZmFhYjlhMmI4ZTEwY2MyYTg1MWU5MyIsImlhdCI6MTc5NDk0MDEwOCwiZXhwIjoxNzk1MDI2NTA4fQ.5_GRegM32YvLIfCIv3rQ2HJP1HpWVrJ-pNVQj7Qx32c
+
+{
+  "question": "total quantity sold for each product name",
+  "database": "asksql"
+}
+
+### Ask - bad database (should be 400)
+POST http://localhost:5000/api/query/ask
+Content-Type: application/json
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjZhZmFhYjlhMmI4ZTEwY2MyYTg1MWU5MyIsImlhdCI6MTc5NDk0MDEwOCwiZXhwIjoxNzk1MDI2NTA4fQ.5_GRegM32YvLIfCIv3rQ2HJP1HpWVrJ-pNVQj7Qx32c
+
+{
+  "question": "show all tables",
+  "database": "mysql"
+}
