@@ -26,7 +26,7 @@ function Signup({ onGoToLogin }) {
 
       // Account created: go to the login page
       onGoToLogin();
-    } catch (error) {
+    } catch {
       setMessage("Cannot reach the server");
     }
   }

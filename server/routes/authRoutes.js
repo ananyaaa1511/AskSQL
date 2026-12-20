@@ -6,12 +6,18 @@ import protect from "../middleware/authMiddleware.js";
 import { loginLimiter } from "../middleware/rateLimiter.js";
 const router = express.Router();
 
+// Is this real, non-empty text? Anything else is refused, because an object
+// like { "$ne": null } sent as the email would act as a MongoDB filter.
+function isText(value) {
+  return typeof value === "string" && value.trim() !== "";
+}
+
 // POST /api/auth/signup
 router.post("/signup", async (req, res) => {
   try {
-    const { name, email, password } = req.body;
+    const { name, email, password } = req.body ?? {};
 
-    if (!name || !email || !password) {
+    if (!isText(name) || !isText(email) || !isText(password)) {
       return res.status(400).json({
         success: false,
         message: "Name, email and password are required",
@@ -46,9 +52,9 @@ router.post("/signup", async (req, res) => {
 // POST /api/auth/login
 router.post("/login", loginLimiter, async (req, res) => {
   try {
-    const { email, password } = req.body;
+    const { email, password } = req.body ?? {};
 
-    if (!email || !password) {
+    if (!isText(email) || !isText(password)) {
       return res.status(400).json({
         success: false,
         message: "Email and password are required",

@@ -1,6 +1,6 @@
 import { useState } from "react";
 
-function Login({ onLogin,onGoToSignup}) {
+function Login({ onLogin, onGoToSignup, notice }) {
   // These remember what the user types
 const [email, setEmail] = useState("");
 const [password, setPassword] = useState("");
@@ -43,7 +43,12 @@ const [message, setMessage] = useState("");
         onSubmit={handleSubmit}
         className="bg-white p-8 rounded shadow w-80"
       >
-        <h1 className="text-2xl font-bold mb-6 text-center">QueryMind</h1>
+        <h1 className="text-2xl font-bold mb-6 text-center">AskSQL</h1>
+
+        {/* e.g. "Your session has expired", shown until a new message replaces it */}
+        {notice && !message && (
+          <p className="mb-4 text-sm text-center text-red-600">{notice}</p>
+        )}
 
         <input
           type="email"

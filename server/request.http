@@ -1,3 +1,6 @@
+# Token from the "login" request below. Send that request first.
+@token = {{login.response.body.token}}
+
 ### Health check
 GET http://localhost:5000/api/health
 ### Signup - valid user
@@ -18,7 +21,8 @@ Content-Type: application/json
   "email": "short@example.com",
   "password": "123"
 }
-### Login - correct password
+### Login - correct password (send this first: saves the token)
+# @name login
 POST http://localhost:5000/api/auth/login
 Content-Type: application/json
 
@@ -52,23 +56,25 @@ Authorization: Bearer thisisnotarealtoken
 
 ### Me - real token (should be 200)
 GET http://localhost:5000/api/auth/me
-Authorization:Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjZhZmFhYjlhMmI4ZTEwY2MyYTg1MWU5MyIsImlhdCI6MTc5NDg5NzcwMywiZXhwIjoxNzk0OTg0MTAzfQ.AFaPvP6isnN-IRAvqsDIRRFCj-28Mi91JTniKf4NUlo
+Authorization: Bearer {{token}}
 ### Run - valid SELECT (should be 200)
 POST http://localhost:5000/api/query/run
 Content-Type: application/json
-Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjZhZmFhYjlhMmI4ZTEwY2MyYTg1MWU5MyIsImlhdCI6MTc5NDg5NzcwMywiZXhwIjoxNzk0OTg0MTAzfQ.AFaPvP6isnN-IRAvqsDIRRFCj-28Mi91JTniKf4NUlo
+Authorization: Bearer {{token}}
 
 {
-  "sql": "SELECT name, price FROM products WHERE price > 1000"
+  "sql": "SELECT name, price FROM products WHERE price > 1000",
+  "database": "asksql"
 }
 
 ### Run - DROP (should be 400)
 POST http://localhost:5000/api/query/run
 Content-Type: application/json
-Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjZhZmFhYjlhMmI4ZTEwY2MyYTg1MWU5MyIsImlhdCI6MTc5NDg5NzcwMywiZXhwIjoxNzk0OTg0MTAzfQ.AFaPvP6isnN-IRAvqsDIRRFCj-28Mi91JTniKf4NUlo
+Authorization: Bearer {{token}}
 
 {
-  "sql": "DROP TABLE products"
+  "sql": "DROP TABLE products",
+  "database": "asksql"
 }
 
 ### Run - no token (should be 401)
@@ -76,5 +82,6 @@ POST http://localhost:5000/api/query/run
 Content-Type: application/json
 
 {
-  "sql": "SELECT * FROM products"
+  "sql": "SELECT * FROM products",
+  "database": "asksql"
 }

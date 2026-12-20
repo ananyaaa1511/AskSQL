@@ -13,6 +13,12 @@ const queryHistorySchema = new mongoose.Schema(
       required: true,
       trim: true,
     },
+    // The database the question was asked about.
+    // Not required, because entries saved before this field existed don't have it.
+    database: {
+      type: String,
+      trim: true,
+    },
     sql: {
       type: String,
       required: true,
