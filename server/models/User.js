@@ -20,12 +20,6 @@ const userSchema = new mongoose.Schema(
       required: true,
       minlength: 6,
     },
-  
-      // Databases this user is allowed to query
-    databases: {
-      type: [String],
-      default: ["asksql"],
-    },
   },
   { timestamps: true }
 );

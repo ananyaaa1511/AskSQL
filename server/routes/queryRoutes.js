@@ -146,8 +146,8 @@ async function checkQuery(sql, database) {
   return null;
 }
 
-// POST /api/query/run  (only for logged-in users)
-router.post("/run", protect, async (req, res) => {
+// POST /api/query/run  (only for logged-in users, same rate limit as /ask)
+router.post("/run", protect, askLimiter, async (req, res) => {
   try {
     const { sql, database } = req.body;
 

@@ -72,7 +72,7 @@ function Signup({ onGoToLogin }) {
         <p className="mt-4 text-sm text-center">
           Already have an account?{" "}
           <button type="button" onClick={onGoToLogin} className="text-blue-600 underline">
-            Sign up
+            Log in
           </button>
         </p>
       </form>
